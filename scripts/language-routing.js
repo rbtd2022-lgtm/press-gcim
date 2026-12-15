@@ -17,6 +17,28 @@
     })
   });
 
+  const INTERFACE_LABELS = Object.freeze({
+    "en": {"home": "Global Citizens home", "openMenu": "Open menu", "closeMenu": "Close menu", "newsControls": "News controls", "pagination": "Pagination", "page": "Page {page}"},
+    "ar": {"home": "الصفحة الرئيسية لـ Global Citizens", "openMenu": "فتح القائمة", "closeMenu": "إغلاق القائمة", "newsControls": "عناصر التحكم في المنشورات", "pagination": "التنقل بين الصفحات", "page": "الصفحة {page}"},
+    "es": {"home": "Página de inicio de Global Citizens", "openMenu": "Abrir el menú", "closeMenu": "Cerrar el menú", "newsControls": "Controles de publicaciones", "pagination": "Paginación", "page": "Página {page}"},
+    "zh": {"home": "Global Citizens 首页", "openMenu": "打开菜单", "closeMenu": "关闭菜单", "newsControls": "发布内容筛选", "pagination": "分页导航", "page": "第 {page} 页"},
+    "ru": {"home": "Главная страница Global Citizens", "openMenu": "Открыть меню", "closeMenu": "Закрыть меню", "newsControls": "Фильтры публикаций", "pagination": "Навигация по страницам", "page": "Страница {page}"},
+    "fr": {"home": "Accueil de Global Citizens", "openMenu": "Ouvrir le menu", "closeMenu": "Fermer le menu", "newsControls": "Filtres des publications", "pagination": "Pagination", "page": "Page {page}"},
+    "uk": {"home": "Головна сторінка Global Citizens", "openMenu": "Відкрити меню", "closeMenu": "Закрити меню", "newsControls": "Фільтрування публікацій", "pagination": "Навігація сторінками", "page": "Сторінка {page}"}
+  });
+
+  function interfaceLabels(lang=readLanguage()) {
+    return INTERFACE_LABELS[normalizeLanguage(lang)];
+  }
+  function setMenuExpanded(button, open, lang=readLanguage()) {
+    button.setAttribute('aria-expanded', String(open));
+    const labels = interfaceLabels(lang);
+    button.setAttribute('aria-label', open ? labels.closeMenu : labels.openMenu);
+  }
+  function pageLabel(page, lang=readLanguage()) {
+    return interfaceLabels(lang).page.replace('{page}', String(page));
+  }
+
   function normalizeLanguage(lang, fallback='en') {
     return SUPPORTED_LANGUAGES.includes(lang) ? lang : fallback;
   }
@@ -92,6 +114,7 @@
   global.GCIMLanguageRouting=Object.freeze({
     SUPPORTED_LANGUAGES, STORAGE_KEY, SECTION_PAGES, HOME_PAGES,
     normalizeLanguage, saveLanguage, readLanguage, homeUrl, categoryUrl, sectionUrl, publicationUrl,
+    interfaceLabels, setMenuExpanded, pageLabel,
     wireHomeLinks, wireSectionLinks, wirePublicationLinks, wireCategoryLinks, wirePage
   });
 })(window);

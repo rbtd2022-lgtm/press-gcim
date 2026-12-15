@@ -583,6 +583,7 @@ html:is([lang="ar"], [lang="zh"]) .featured h2 a:where(html[data-gc-rules~="r2"]
 .publication-body:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *){color:#20242b !important;}
 .publication-body h2:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *){color:var(--gc-red-muted) !important;}
 .publication-body a:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *){color:var(--gc-red-muted) !important;}
+.publication-body a[href]:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *){text-decoration:underline;}
 .about-wrap:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *),.inquiries-wrap:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *),.resources-wrap:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *){padding-block:52px 62px !important;}
 footer:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *){background:var(--gc-burgundy-dark) !important;border:0 !important;color:#fff !important;}
 footer a:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *){color:#fff !important;}
@@ -983,3 +984,47 @@ html[lang] body #featuredPublication .gc-melania-heading{font-family:var(--gc-sa
 @media(min-width:841px){#featuredPublication > .gc-melania-banner{width:100%!important;}}
 @media(min-width:841px){#featuredPublication > div:first-child{width:190px!important;}}
 @media(min-width:841px){#featuredPublication #featuredDate{white-space:nowrap!important;}}
+#main:has(> .gc-seasonal-greeting){position:relative;}
+.gc-seasonal-greeting{position:absolute;z-index:1;inset:0 0 auto;height:44px;
+  display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);
+  align-items:center;gap:14px;pointer-events:none;color:#826526;
+  font:400 20px/1.1 Georgia,serif;letter-spacing:.045em;}
+.gc-seasonal-text{white-space:nowrap;unicode-bidi:isolate;}
+.gc-seasonal-text[dir="rtl"]{letter-spacing:normal;}
+.gc-seasonal-ornaments{display:flex;align-items:center;justify-content:space-between;min-width:0;
+  container-type:inline-size;}
+.gc-seasonal-ornaments i{display:block;flex:none;}
+.gc-seasonal-ornament{--icon-size:min(33px,12cqw);width:calc(var(--icon-size)*var(--sprite-width));height:var(--icon-size);
+  background:url("seasonal-greeting-ornaments.png") no-repeat;
+  background-size:calc(var(--bw)*var(--icon-size)) calc(var(--bh)*var(--icon-size));
+  background-position:calc(var(--bx)*var(--icon-size)) calc(var(--by)*var(--icon-size));}
+.gc-seasonal-flake{position:relative;width:min(18px,7cqw);aspect-ratio:1;color:#a27a36;}
+.gc-seasonal-flake b{position:absolute;height:100%;width:1px;background:currentColor;left:50%;top:0;
+  transform:translateX(-50%) rotate(var(--angle,0deg));}
+.gc-seasonal-flake b:nth-child(2){--angle:60deg;}
+.gc-seasonal-flake b:nth-child(3){--angle:120deg;}
+.gc-seasonal-flake b::before,.gc-seasonal-flake b::after{content:"";position:absolute;left:50%;width:min(5px,2cqw);height:min(5px,2cqw);
+  border-right:1px solid currentColor;border-bottom:1px solid currentColor;box-sizing:border-box;
+  transform:translateX(-50%) rotate(45deg);top:9%;}
+.gc-seasonal-flake b::after{top:auto;bottom:9%;transform:translateX(-50%) rotate(225deg);}
+.gc-seasonal-bauble{position:relative;width:min(14px,6cqw);aspect-ratio:1;margin-top:3px;box-sizing:border-box;
+  border:1px solid #a27a36;border-radius:50%;
+  background:repeating-linear-gradient(145deg,transparent 0 3px,#c3a36a 3px 4px,transparent 4px 5px);}
+.gc-seasonal-bauble::before{content:"";position:absolute;top:-4px;left:50%;width:min(4px,3cqw);height:3px;
+  border:1px solid #a27a36;box-sizing:border-box;transform:translateX(-50%);}
+@media (max-width:840px){.gc-seasonal-greeting{height:26px;font-size:clamp(11px,3.8vw,14px);gap:4px;}}
+@media (max-width:840px){.gc-seasonal-ornament{--icon-size:min(16px,12cqw);}}
+@media (max-width:840px){.gc-seasonal-flake{width:min(8px,7cqw);}}
+@media (max-width:840px){.gc-seasonal-flake b::before,.gc-seasonal-flake b::after{width:min(2.5px,2cqw);height:min(2.5px,2cqw);}}
+@media (max-width:840px){.gc-seasonal-bauble{width:min(7px,6cqw);background:none;}}
+@media (max-width:840px){.gc-seasonal-bauble::before{top:-3px;height:2px;}}
+@media (max-width:840px){.gc-seasonal-ornaments .gc-seasonal-near-text{display:none;}}
+.gc-seasonal-burst-left{--sprite-width:1.02273;--bx:0.05424;--by:-0.02600;--bw:13.17149;--bh:3.01309;}
+.gc-seasonal-coupe{--sprite-width:0.71111;--bx:-1.54672;--by:-1.91431;--bw:12.87879;--bh:2.94613;}
+.gc-seasonal-bags{--sprite-width:1.48031;--bx:-4.11298;--by:-3.13052;--bw:18.25340;--bh:4.17561;}
+.gc-seasonal-martini{--sprite-width:0.78947;--bx:-4.19187;--by:-1.76093;--bw:12.20096;--bh:2.79107;}
+.gc-seasonal-tree-wide{--sprite-width:0.82627;--bx:-4.42935;--by:-1.23973;--bw:9.82280;--bh:2.24705;}
+.gc-seasonal-cocktail{--sprite-width:0.67442;--bx:-6.38777;--by:-1.43989;--bw:10.78224;--bh:2.46653;}
+.gc-seasonal-tree-narrow{--sprite-width:0.67708;--bx:-8.40033;--by:-1.74779;--bw:12.07386;--bh:2.76199;}
+.gc-seasonal-gift{--sprite-width:1.10236;--bx:-14.77690;--by:-3.13052;--bw:18.25340;--bh:4.17561;}
+.gc-seasonal-burst-right{--sprite-width:1.03977;--bx:-12.19934;--by:-0.02600;--bw:13.17149;--bh:3.01309;}

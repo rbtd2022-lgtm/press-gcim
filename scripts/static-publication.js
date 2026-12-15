@@ -44,7 +44,7 @@
     const field = document.createElement('textarea');
     field.value = text;
     field.readOnly = true;
-    field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none;';
+    Object.assign(field.style, { position: 'fixed', top: '0', left: '0', opacity: '0', pointerEvents: 'none' });
     document.body.appendChild(field);
     try {
       field.focus({ preventScroll: true });
@@ -120,7 +120,7 @@
       copyLinkButton.addEventListener('click', async () => {
         const messages = COPY_FEEDBACK[currentLanguage()];
         try {
-          await navigator.clipboard.writeText(window.location.href);
+          await copyText(window.location.href);
           showFeedback(messages[0], 1600);
         } catch (e) {
           showFeedback(messages[1], 5000);
@@ -152,7 +152,7 @@
       menuToggle.addEventListener('click', () => {
         const open = !navWrap.classList.contains('is-open');
         navWrap.classList.toggle('is-open', open);
-        menuToggle.setAttribute('aria-expanded', String(open));
+        window.GCIMLanguageRouting.setMenuExpanded(menuToggle, open, currentLanguage());
       });
     }
 

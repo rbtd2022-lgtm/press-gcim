@@ -905,6 +905,7 @@ html:is([lang="ar"], [lang="zh"]) .featured h2 a:where(html[data-gc-rules~="r2"]
 .publication-body:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *){color:#20242b !important;}
 .publication-body h2:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *){color:var(--gc-red-muted) !important;}
 .publication-body a:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *){color:var(--gc-red-muted) !important;}
+.publication-body a[href]:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *){text-decoration:underline;}
 .about-wrap:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *),.inquiries-wrap:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *),.resources-wrap:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *){padding-block:52px 62px !important;}
 footer:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *){background:var(--gc-burgundy-dark) !important;border:0 !important;color:#fff !important;}
 footer a:where(html[data-gc-rules~="r2"],html[data-gc-rules~="r2"] *){color:#fff !important;}
@@ -1543,8 +1544,7 @@ body[data-static-category="coordinator-official-messages"] .hero-rule{width:min(
 @media(max-width:840px){:where(body[data-static-category="coordinator-official-messages"]) .gc-burns-banner .gc-zvytiaha-heading{font-size:clamp(13px,3.6vw,16.5px);line-height:1.3;}}
 :where(body[data-static-category="coordinator-official-messages"]) .gc-burns-banner .gc-burns-name{display:block;}
 :where(body[data-static-category="coordinator-official-messages"]) .gc-burns-banner .gc-burns-role{display:block;font-size:14px;line-height:1.25;margin-top:4px;letter-spacing:0;white-space:nowrap;}
-@media(max-width:840px){:where(body[data-static-category="coordinator-official-messages"]) .gc-burns-banner .gc-burns-role{font-size:clamp(10px,2.95vw,11.5px);line-height:1.25;margin-top:3px;}}
-@media(max-width:840px){html[lang="ar"] :where(body[data-static-category="coordinator-official-messages"]) .gc-burns-banner .gc-burns-role{font-size:clamp(9px,2.7vw,11.5px);}}
+@media(max-width:840px){:where(body[data-static-category="coordinator-official-messages"]) .gc-burns-banner .gc-burns-role{font-size:12px;line-height:1.25;margin-top:3px;white-space:normal;}}
 body[data-static-category="coordinator-official-messages"] .gc-burns-banner{width:min(calc(100vw - 32px),980px)!important;max-width:none!important;margin-inline:calc((100% - min(calc(100vw - 32px),980px))/2)!important;}
 @media(max-width:840px){
 html[lang="en"] body[data-static-category="coordinator-official-messages"] .gc-burns-banner{font-family:"Instrument Sans GC", GC-2e4b910f3b723d24, GC-cc6b7970a03bc58f, Arial, sans-serif!important;letter-spacing:normal!important;text-align:start!important;}
